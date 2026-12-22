@@ -1,15 +1,25 @@
 [project]
 name = "marianna24501"
 version = "0.1.0"
-description = ""
+description = "Классификация каротажа по кросс-плоту (LAS)"
 authors = [
-    {name = "Marianna",email = "m.ershova2@g.nsu.ru"}
+    {name = "Marianna", email = "m.ershova2@g.nsu.ru"}
 ]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "lasio",
+    "numpy",
+    "matplotlib",
+    "PySide6",
+    "pyqtgraph",
 ]
 
+[tool.poetry]
+packages = [{ include = "las_classifier", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+pyinstaller = "*"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

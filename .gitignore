@@ -150,7 +150,7 @@ activemq-data/
 # Environments
 .env
 .envrc
-.venv
+.venv/
 env/
 venv/
 ENV/
@@ -195,9 +195,9 @@ cython_debug/
 .abstra/
 
 # Visual Studio Code
-#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
+#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore
 #   that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#   and can be added to the global gitignore or merged into this file. However, if you prefer, 
+#   and can be added to the global gitignore or merged into this file. However, if you prefer,
 #   you could uncomment the following to ignore the entire vscode folder
 # .vscode/
 # Temporary file for partial code execution
@@ -223,8 +223,14 @@ __marimo__/
 *.SGY
 *.SEGY
 
-# Папки с данными
-data/
-raw_data/
+# Папки с данными (только в корне проекта, чтобы не задеть tests/data)
+/data/
+/raw_data/
 
-.venv/
+# Большие LAS не храним в git, кроме маленького тестового
+*.las
+*.LAS
+!tests/data/test.las
+
+# PyCharm
+.idea/
